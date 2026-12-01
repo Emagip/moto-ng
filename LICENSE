@@ -1,0 +1,34 @@
+MIT License
+
+Copyright (c) 2026 Emagip
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Scope: this license covers the original work in this repository (the Python
+tools, scripts, configuration and documentation written for this project).
+
+It does NOT cover third-party material included for reference, which remains
+the property of its respective owners and is not licensed by this project:
+  - nec671/                      NEC Universal Code Programmer 6.71 and ROM files
+  - motorola/memoexp/,
+    motorola/dosbox_c/MEMOEXP/   Motorola Pager Programming Software MEMOEXP R02.00.00
+                                 (MEMOEXP.EXE and help file)
+  - motorola/downloads/          archived third-party web pages, schematics,
+                                 software archives and pinout notes

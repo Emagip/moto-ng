@@ -29,6 +29,8 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+__version__ = "0.1.0"
+
 import codeplug  # noqa: E402
 import codeplug_edit as ced  # noqa: E402
 import memoexp_proto as proto  # noqa: E402
@@ -281,6 +283,7 @@ def _add_edits(p):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--version", action="version", version=f"tatoo_prog {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("read", help="read the codeplug from the pager (read-only)")
     _add_common(r)
