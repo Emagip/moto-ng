@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Large raw serial captures (keep curated ones in motorola/captures/)
+motorola/captures/raw/
+# DOSBox-X runtime junk
+*.dosbox-x.log
+stderr.txt
+stdout.txt
