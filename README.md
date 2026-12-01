@@ -73,7 +73,7 @@ Wiring details and the original Motorola interface are covered in [RESEARCH.md](
 
 ## License
 
-The original code and documentation are under the [MIT License](LICENSE).
+The original code and documentation are under the [MIT License](LICENSE). See [NOTICE](NOTICE) for what is not covered.
 
 Third-party material is kept in this repository for reference and is **not** covered by that license. It remains the property of its owners:
 - `nec671/`: NEC

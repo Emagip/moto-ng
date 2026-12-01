@@ -1,0 +1,13 @@
+moto-ng: third-party material notice
+
+The MIT License (see LICENSE) covers the original work in this repository (the Python
+tools, scripts, configuration and documentation written for this project).
+
+It does NOT cover third-party material included for reference, which remains
+the property of its respective owners and is not licensed by this project:
+  - nec671/                      NEC Universal Code Programmer 6.71 and ROM files
+  - motorola/memoexp/,
+    motorola/dosbox_c/MEMOEXP/   Motorola Pager Programming Software MEMOEXP R02.00.00
+                                 (MEMOEXP.EXE and help file)
+  - motorola/downloads/          archived third-party web pages, schematics,
+                                 software archives and pinout notes
