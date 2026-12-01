@@ -15,11 +15,14 @@ Every chunk is logged with a timestamp and direction:
 Without --serial, runs in "loop" mode (no hardware): bytes from the PC are echoed back,
 which is enough to test the plumbing.
 
-Requires: pyserial (pip install pyserial).
+Requires: pyserial. Use the project venv (the PyPI package "serial" is NOT pyserial):
+    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+    .venv/bin/python motorola/tools/serial_tap.py --serial /dev/ttyUSB0 --log motorola/captures/raw/read1.log
 """
 from __future__ import annotations
 
 import argparse
+import os
 import selectors
 import socket
 import sys
@@ -33,6 +36,8 @@ def hexdump(b: bytes) -> str:
 class Logger:
     def __init__(self, path: str | None):
         self.t0 = time.monotonic()
+        if path:
+            os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         self.f = open(path, "a", buffering=1) if path else None
         self.last_dir = None
 
@@ -45,20 +50,30 @@ class Logger:
 
 
 def open_serial(port: str, baud: int):
-    import serial  # pyserial
-
+    try:
+        import serial  # pyserial
+    except ImportError:
+        serial = None
+    if serial is None or not hasattr(serial, "Serial"):
+        where = getattr(serial, "__file__", "not installed")
+        sys.exit(
+            f"error: pyserial is required (the 'serial' module found is: {where}).\n"
+            "The unrelated PyPI package 'serial' uses the same import name.\n"
+            "Use the project venv:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt\n"
+            "then run:              .venv/bin/python motorola/tools/serial_tap.py ..."
+        )
     return serial.Serial(port, baudrate=baud, bytesize=8, parity="N", stopbits=1, timeout=0)
 
 
 def run(args) -> int:
     logger = Logger(args.log)
+    # Open the real port first so wrong device / permissions / missing pyserial fail immediately.
+    ser = open_serial(args.serial, args.baud) if args.serial else None
     srv = socket.create_server((args.host, args.port))
     print(f"listening on {args.host}:{args.port}; start DOSBox-X now", file=sys.stderr)
     conn, peer = srv.accept()
     conn.setblocking(False)
     print(f"DOSBox-X connected from {peer}", file=sys.stderr)
-
-    ser = open_serial(args.serial, args.baud) if args.serial else None
     sel = selectors.DefaultSelector()
     sel.register(conn, selectors.EVENT_READ, "tcp")
     if ser is not None:
