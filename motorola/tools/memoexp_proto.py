@@ -22,6 +22,10 @@ HALF_ACK = 0x55
 HALF_NAK = 0x93             # "CP checksum error"; the pager's routine then exits to ROM
 CODEPLUG_VERSION_OFFSET = 0x2E
 CODEPLUG_VERSION = 0x06     # MEMOEXP forces cp[0x2E] = 6 before programming (descriptor DS:0FCE, 1811:057F)
+# Pause before each codeplug half. MEMOEXP waits 50 ms after the 0x55 ack before sending half 2 (1811:0E70).
+# Without it the first byte of half 2 is lost while the pager turns its line around (seen on hardware
+# 2026-12-01: half 2 never acknowledged). We use 100 ms for margin.
+HALF_GAP = 0.10
 STATUS_NO_PASSWORD = 0xC1
 STATUS_PASSWORD_REQUIRED = 0x3E
 ROUTINE1_OK = 0x42          # 'B'
@@ -240,6 +244,7 @@ def write_codeplug(link: Link, routine1: bytes, routine2: bytes, image: bytes, e
         link.send(bytes([PROGRAM_CODEPLUG]), "program command")
         for half in (0, 1):
             chunk = image[half * 128:(half + 1) * 128]
+            time.sleep(HALF_GAP)
             if progress:
                 progress(f"writing half {half + 1}/2 (EEPROM write takes ~4 s)")
             link.send(chunk + bytes([sum8(chunk)]), f"codeplug half {half + 1}")

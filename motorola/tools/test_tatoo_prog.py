@@ -27,7 +27,14 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 CAPTURE = os.path.join(REPO, "motorola", "captures", "2026-12-01_read_x2_original.log")
 ORIGINAL = os.path.join(REPO, "motorola", "codeplugs", "ORIGINAL_723IYA37H5_2026-12-01.bin")
 
-proto.time.sleep = lambda s: None  # no real delays in the test
+FAKE_NOW = [0.0]
+
+
+def _fake_sleep(sec):  # no real delays; advance a fake clock instead
+    FAKE_NOW[0] += sec
+
+
+proto.time.sleep = _fake_sleep
 
 
 class FakePager:
@@ -239,6 +246,18 @@ def write_tests() -> bool:
     sim = sim_pager.SimPager(ORIG, ROUTINES, stop_after_half=1)
     rc, _, out = run_write(sim, powerup="X")
     ok &= check("pager silent after half 1 -> error + restore hint", rc == 4 and "restore" in out)
+    # Regression for the 2026-12-01 hardware failure: pager loses a byte sent right after its ack.
+    clock = lambda: FAKE_NOW[0]
+    sim = sim_pager.SimPager(ORIG, ROUTINES, turnaround=0.03, clock=clock)
+    rc, _, _ = run_write(sim, powerup="  HELLO")
+    ok &= check("turnaround: write with HALF_GAP succeeds", rc == 0 and sim.dropped == 0 and sim.writes == 2,
+                f"rc={rc} dropped={sim.dropped}")
+    saved, proto.HALF_GAP = proto.HALF_GAP, 0.0
+    sim = sim_pager.SimPager(ORIG, ROUTINES, turnaround=0.03, clock=clock)
+    rc, _, out = run_write(sim, powerup="  HELLO")
+    proto.HALF_GAP = saved
+    ok &= check("turnaround: without gap reproduces hardware failure", rc == 4 and sim.writes == 1 and sim.dropped >= 1,
+                f"rc={rc} writes={sim.writes} dropped={sim.dropped}")
     return ok
 
 

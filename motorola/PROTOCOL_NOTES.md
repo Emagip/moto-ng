@@ -180,3 +180,8 @@ Only the 256-byte reply failed to arrive in full within 2 s.
   - Tested against `tools/sim_pager.py`, a protocol-level simulator of the above, with fault injection:
     NAK, corrupted EEPROM byte, and the pager going silent mid-write.
   - The write path has **not yet** been compared with a real MEMOEXP program capture.
+- **Pause before half 2 (hardware finding, 2026-12-01).** MEMOEXP waits **50 ms after the `55` ack before sending half 2** (`1811:0E70`).
+  - The first native write sent half 2 immediately. Half 1 was programmed and acknowledged, but half 2 was never acknowledged
+    (`captures/2026-12-01_native_write1_half2-no-ack.log`). The first byte was lost while the pager turned the line around.
+  - No harm was done: without a complete half plus a matching checksum, routine #2 writes nothing.
+  - Fixed with `HALF_GAP` = 100 ms before each half. `sim_pager.py` now models the turnaround, and a regression test reproduces the failure when the gap is removed.

@@ -14,7 +14,8 @@ import memoexp_proto as proto
 
 class SimPager:
     def __init__(self, eeprom: bytes, routines: tuple[bytes, bytes], serial="723IYA37H5", password=False,
-                 nak_half=None, corrupt_write_byte=None, stop_after_half=None, variant=b"E1"):
+                 nak_half=None, corrupt_write_byte=None, stop_after_half=None, variant=b"E1",
+                 turnaround=None, clock=None):
         self.eeprom = bytearray(eeprom)
         self.r1, self.r2 = routines
         self.serial = serial
@@ -30,6 +31,12 @@ class SimPager:
         self.writes = 0
         self.half = 0
         self.dead = False
+        # Line turnaround: a byte arriving less than `turnaround` s (per `clock`) after the pager's last
+        # reply, at the start of a codeplug half, is lost, as observed on real hardware.
+        self.turnaround = turnaround
+        self.clock = clock
+        self.t_reply = None
+        self.dropped = 0
 
     # pyserial-like interface
     def write(self, data):
@@ -54,6 +61,8 @@ class SimPager:
     def _reply(self, data: bytes):
         if not self.dead:
             self.rx += data
+            if self.clock:
+                self.t_reply = self.clock()
 
     def _upload(self, b, expect_payload, ok_reply, next_state):
         self.buf.append(b)
@@ -97,6 +106,10 @@ class SimPager:
             else:
                 self.state = "rom"
         elif st == "wh":
+            if (self.turnaround and not self.buf and self.t_reply is not None
+                    and self.clock() - self.t_reply < self.turnaround):
+                self.dropped += 1
+                return
             self.buf.append(b)
             if len(self.buf) == 129:
                 data, s = self.buf[:128], self.buf[128]
