@@ -88,6 +88,35 @@ Notation: `PC→` is a byte sent by the PC and `←P` is a byte from the pager. 
 - [ ] Find out how the pager enters this mode. The UPA notes say "pager is off and properly seated", and the
   wake byte `AA` is sent while the pager is off. **[H]** Its boot ROM listens on the programming contacts at power-up or while off.
 
+## 5b. Which step failed: the "Communication Error" codes **[C]**
+Each read in `1811:01C8` passes its own error code to the read routine `1811:0CC1`.
+That routine calls the block-read `1C96:000A` with a **total** timeout of 2000 ms for the
+whole block: the deadline is computed once at entry (`1C96:001F..002D`), not per byte.
+
+| code | step that timed out |
+|---|---|
+| −190 | port open / no answer to `AA` after 7 tries |
+| −193 | ID: pager type byte |
+| −194 | ID: 2-byte variant |
+| −196 | ID: 10-byte inventory number |
+| −197 | ID: 10-byte serial |
+| −198 | ID: status byte |
+| −199 | echo of password bytes |
+| −222 | password reply byte |
+| −211 / −212 | echo of RAM routine #1 header / payload |
+| −200 | RAM routine #1 result byte |
+| −224 | echo of RAM routine #2 header / payload |
+| −225 | echo of `A7` (program) |
+| −226 | echo of `5A` (read) |
+| **−223** | **the 256-byte codeplug block after `5A`** |
+| −228 | codeplug checksum byte |
+| −227 | echo of `C1` (end) |
+
+So **−223 means all the earlier steps succeeded**: the wake, the ID block, both RAM uploads and the `5A` command.
+Only the 256-byte reply failed to arrive in full within 2 s.
+- At 2400 baud, 256 bytes take about 1.07 s on the wire, plus the pager's EEPROM read time per byte.
+- The margin is small, so byte loss or latency in an emulated or USB UART is a likely cause.
+
 ## 6. Error codes (from `1393:0E1D`)
 | code | message |
 |---|---|
