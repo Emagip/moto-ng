@@ -1,0 +1,602 @@
+ACTIVE CHARACTER SET
+  The setting in this  field determines the character  set used to
+  interpret pages. The selections are English, Spanish, Portuguese, 
+  U.K., German, Swiss, French, Italian 1, Italian 2(modified Italian),
+  Swedish. and Norwegian.
+
+  There are three different language versions of the Memo Express
+  pager.  The Europe 1 version is distinguished by an "E1" on the
+  back of the pager.  The Europe 2 version is distinguished by an
+  "E2" on the back of the pager.  The U.S. version does not have a
+  language version indicator on the back of the pager.
+
+  Valid Active Prompts/Active Character Set combinations for each
+  pager language version are as follows:
+
+       PAGER TYPE    ACTIVE PROMPTS    ACTIVE CHARACTER SET
+       ----------------------------------------------------
+       U.S.          English           English
+       U.S.          English           U.K.
+       U.S.          Spanish           Spanish
+       U.S.          Portuguese        Portuguese
+       EUROPE 1      German            German
+       EUROPE 1      German            Swiss
+       EUROPE 1      French            French
+       EUROPE 1      French            Swiss
+       EUROPE 2      English           Norwegian
+       EUROPE 2      English           Swedish
+       EUROPE 2      Italian           Italian 1
+       EUROPE 2      Italian           Italian 2 (modified Italian)
+
+ACTIVE PROMPTS
+  The setting in this  field determines  the language  in which the
+  pager displays menu prompts. The selections are English, Spanish,
+  Portuguese, German, French, and Italian.  
+
+  There are three different language versions of the Memo Express
+  pager.  The Europe 1 version is distinguished by an "E1" on the
+  back of the pager.  The Europe 2 version is distinguished by an
+  "E2" on the back of the pager.  The U.S. version does not have a
+  language version indicator on the back of the pager.
+
+  Valid Active Prompts/Active Character Set combinations for each
+  pager language version are as follows:
+
+       PAGER TYPE    ACTIVE PROMPTS    ACTIVE CHARACTER SET
+       ----------------------------------------------------
+       U.S.          English           English
+       U.S.          English           U.K.
+       U.S.          Spanish           Spanish
+       U.S.          Portuguese        Portuguese
+       EUROPE 1      German            German
+       EUROPE 1      German            Swiss
+       EUROPE 1      French            French
+       EUROPE 1      French            Swiss
+       EUROPE 2      English           Norwegian
+       EUROPE 2      English           Swedish
+       EUROPE 2      Italian           Italian 1
+       EUROPE 2      Italian           Italian 2 (modified Italian)
+
+ALARM
+  When selected, the Alarm option will be activated in the pager.
+
+ALERT LENGTH
+  This  option allows you to select how long the alert will last when 
+  an incoming page is received.  This gives you  the  flexibility  of 
+  choosing  an extremely short alert of 2 seconds or longer alerts (8 
+  seconds or 16 seconds).  
+
+ALERT ON MAILDROP
+  When  selected,  the  pager will  alert when a  Maildrop message is 
+  received.  If  there  are  no  Maildrop  functions  selected, or if
+  the Completely Silent Pager option is set to Yes,  then this option
+  will not be accessible.
+
+AUTO ON/OFF
+  This option allows the user to activate the  Auto On/Off feature in 
+  the pager.  When selected, a menu will appear in the pager allowing
+  the  user to  choose the  time that  the pager  will turn on or off 
+  automatically.
+               
+AVAILABLE KEYS HELP FILE
+  F2............... Key Help
+  Page Up.......... Previous page of help file
+  Page Down........ Next page of help file
+  F10, ESC......... Close Help window
+
+BEEP ON BAD DATA
+  This  option  selects  one of two actions when the pager detects an 
+  error in the incoming message: 
+
+  If Beep on Bad Data is 'Yes',  the pager  will alert,  and  display 
+  a   "Data Error"  message on  the  screen  before  the  information
+  received is displayed.
+
+  If Beep on Bad Data is 'No', the pager discards the  entire message
+  and does not alert.  
+
+CODE TYPE 
+  Both  pager  codes can be assigned as Individual and/or Group Call.  
+  When Individual is selected,  only a single user will  receive  the 
+  incoming messages.  
+
+  Pagers  equipped  with the same Group Call code can all receive the 
+  same messages at the same time.  
+
+CODING FORMAT
+  The Coding Format  is  the  signalling  format  which  is  used  to 
+  communicate  with  the  pager.  There  are  three formats to choose 
+  from: POCSAG 512, POCSAG 1200 and POCSAG 2400.  
+ 
+COMPLETELY SILENT 
+  Choosing this option causes the pager to be completely silent.  The 
+  pager will not chirp or vibrate when there is an  incoming  message 
+  or when there are unread messages in memory, because Reminder Alert 
+  Enable,  Alert Length,  Alarm,  Alert  On  Maildrop,  and   Hearing 
+  Impaired Operation will be forced to 'No'.
+
+CUSTOM POWER UP SCREEN
+  Whatever  is entered for this option will be displayed by the pager 
+  upon power up.  All characters available on the keyboard are 
+  allowed, including Numeric, Alphanumeric, and special characters. 
+
+  The Power Up Screen cannot contain any of the codes (A or B) in any 
+  fashion,  be it forwards or backwards,  or separated by a space,  a 
+  dash or any non-numeric character.  If you wish the pager to  power 
+  up normally, then leave this field with dashes.  
+
+        Note:  A blank power up  screen is not allowed.  If the power 
+               up screen is blank, it will be reset to dashes.
+
+CUSTOMER REQUEST DATA INVERSION                  
+  This  option allows the user to override the default data inversion 
+  setting.
+
+CRYSTAL DRIFT ADJUST  
+  This option  allows  for  error adjustment  of  the  timer crystal. 
+  This adjustment  should  only  be performed by  a  trained  service 
+  technician.  
+
+  The valid choices are -29 thru 29. The value you choose will be the 
+  new  second's  adjustment value.  This value is set at the  factory 
+  and  should  not  be  changed  unless  the  pager  timer crystal is 
+  replaced.  
+
+FREQUENCY
+  You must enter the frequency the pager  is  to  operate  at.  Valid 
+  ranges are: 
+         33.0000 to  36.9999 MHz
+         40.0000 to  49.9999 MHz
+         83.0000 to  87.9999 MHz
+        135.0000 to 173.9999 MHz
+        278.0000 to 284.0000 MHz
+        406.0000 to 423.0000 MHz
+        435.0000 to 512.0000 MHz
+        929.0000 to 932.0000 MHz 
+
+FUNCTION TYPES
+  This  field  determines  which type of data will be associated with 
+  each function.  The different pager functions are as follows: 
+                        
+                           X - Not Active
+                           T - Tone Only
+                           N - Numeric
+                           A - Alphanumeric
+                           M - Maildrop 
+  
+  The  Maildrop  function is valid on  one Code B Function  at a time
+  only. All other functions on Code B will be set to "X".   OTA pages
+  can be sent on Alphanumeric  functions as long  as the OTA  Enabled 
+  field  on the  General Options Menu is set to Yes.  If  no  numeric  
+  function  types  are present  on  Code A or Code B,  then  the  PRC 
+  Character Set and Message Formatting fields on the General  Options 
+  Menu will be inaccessible.
+
+HARD-CONTACT - COMMUNICATIONS PORT
+  Determines the serial port used for communicating with the Motorola 
+  Universal Programming Interface.  
+
+  Valid values are COM1, COM2, COM3 and COM4.     
+
+HEARING IMPAIRED OPERATION
+  When selected, all alerts will be changed to VIBRATE.  No audible
+  alerts will be given by the pager.  Note that when this field  is
+  set to  Yes,  the Completely  Silent  Pager field  will  be  made 
+  inaccessible.
+
+INTERNATIONAL DATE
+  When set to Yes, the month and day will be displayed in the 
+  International Date format (DD/MM) instead of the U.S. date format
+  (MM/DD).
+
+INVENTORY CONTROL NUMBER 
+  The Inventory Control Number is an identification number which  you 
+  assign  to  the pager.  This number is stored in the pager.  Unlike 
+  the Serial Number of the pager, this number can be changed per your 
+  needs.  It is also important to note that the data entered in  this 
+  field  is  the default filename used to create the archive file for 
+  this pager.  Therefore, it is important to enter a unique Inventory 
+  Control Number  for  each  pager  if  you  are  saving each pager's 
+  configuration to disk.  
+
+
+KEY HELP - DATA ENTRY FIELDS
+  F1......................... Help
+  F2......................... Key Help
+  F6......................... Reset current field to default   
+  F7 or Page UP.............. Backup to previous menu
+  F8 or Page DOWN............ Advance to next menu
+  F10 or ESC................. Exit to Main menu 
+
+  ENTER or DOWN Arrow ....... Advance to next field
+  UP Arrow .................. Backup to previous field 
+  LEFT Arrow ................ Move cursor left
+  RIGHT Arrow................ Move cursor right
+  TAB........................ Advance to next column  (when exists)
+  Shift+TAB.................. Backup to previous column (when exists)
+  HOME....................... Move to first field
+  END........................ Move to last field 
+  BACKSPACE.................. Move cursor left & delete character
+  DELETE..................... Delete character under cursor
+  INSERT..................... Insert character to left cursor 
+KEY HELP - DATA ENTRY FIELDS - INSTALL     
+  F1......................... Help
+  F2......................... Key Help
+  F6......................... Reset current field to default   
+  F10 or ESC................. Begin installation
+
+  ENTER or DOWN Arrow ....... Advance to next field
+  UP Arrow .................. Backup to previous field 
+  LEFT Arrow ................ Move cursor left
+  RIGHT Arrow................ Move cursor right
+  TAB........................ Advance to next column  (when exists)
+  Shift+TAB.................. Backup to previous column (when exists)
+  HOME....................... Move to first field
+  END........................ Move to last field 
+  BACKSPACE.................. Move cursor left & delete character
+  DELETE..................... Delete character under cursor
+  INSERT..................... Insert character to left cursor 
+KEY HELP - DATA ENTRY FIELDS - SETUP
+  F1......................... Help
+  F2......................... Key Help
+  F6......................... Reset current field to default   
+  F8......................... Save configuration settings
+  F10 or ESC................. Exit to Main menu 
+
+  ENTER or DOWN Arrow ....... Advance to next field
+  UP Arrow .................. Backup to previous field 
+  LEFT Arrow ................ Move cursor left
+  RIGHT Arrow................ Move cursor right
+  TAB........................ Advance to next column  (when exists)
+  Shift+TAB.................. Backup to previous column (when exists)
+  HOME....................... Move to first field
+  END........................ Move to last field 
+  BACKSPACE.................. Move cursor left & delete character
+  DELETE..................... Delete character under cursor
+  INSERT..................... Insert character to left cursor 
+KEY HELP - PAGER CODES 
+  F1......................... Help
+  F2......................... Key Help
+  F6......................... Reset current field to default   
+  F7 or Page UP.............. Backup to previous menu
+  F8 or Page DOWN............ Advance to next menu
+  F10 or ESC................. Exit to Main menu
+             
+  ENTER or DOWN Arrow ....... Advance to next field
+  UP Arrow .................. Backup to previous field 
+  LEFT Arrow ................ Move cursor left
+  RIGHT Arrow................ Move cursor right
+  TAB........................ Advance to next column  (when exists)
+  Shift+TAB.................. Backup to previous column (when exists)
+  HOME....................... Move to first field
+  END........................ Move to last field 
+  SPACE...................... Reset Pager Code to "None"
+KEY HELP - SCROLL FIELDS 
+  F1......................... Help
+  F2......................... Key Help
+  F6......................... Reset current field to default   
+  F7 or Page UP.............. Backup to previous menu
+  F8 or Page DOWN............ Advance to next menu
+  F10 or ESC................. Exit to Main menu
+             
+  ENTER or DOWN Arrow ....... Advance to next field
+  UP Arrow .................. Backup to previous field 
+  LEFT Arrow ................ Move cursor left
+  RIGHT Arrow................ Move cursor right
+  TAB........................ Advance to next column  (when exists)
+  Shift+TAB.................. Backup to previous column (when exists)
+  HOME....................... Move to first field
+  END........................ Move to last field 
+  SPACE...................... Toggle through choices       
+KEY HELP - SCROLL FIELDS - INSTALL          
+  F1......................... Help
+  F2......................... Key Help
+  F6......................... Reset current field to default   
+  F10 or ESC................. Begin installation
+             
+  ENTER or DOWN Arrow ....... Advance to next field
+  UP Arrow .................. Backup to previous field 
+  LEFT Arrow ................ Move cursor left
+  RIGHT Arrow................ Move cursor right
+  TAB........................ Advance to next column  (when exists)
+  Shift+TAB.................. Backup to previous column (when exists)
+  HOME....................... Move to first field
+  END........................ Move to last field 
+  SPACE...................... Toggle through choices      
+KEY HELP - SCROLL FIELDS - SETUP
+  F1......................... Help
+  F2......................... Key Help
+  F6......................... Reset current field to default   
+  F8......................... Save configuration settings
+  F10 or ESC................. Exit to Main menu
+             
+  ENTER or DOWN Arrow ....... Advance to next field
+  UP Arrow .................. Backup to previous field 
+  LEFT Arrow ................ Move cursor left
+  RIGHT Arrow................ Move cursor right
+  TAB........................ Advance to next column  (when exists)
+  Shift+TAB.................. Backup to previous column (when exists)
+  HOME....................... Move to first field
+  END........................ Move to last field 
+  SPACE...................... Toggle through choices       
+
+MAIN MENU 
+  In  general the screen is divided into the following three sections: 
+   ษอออออออออออออออออออออออออออออออออหอออออออออออออออออออออออออออออออป 
+   บ MOTOROLA Pager Program Software บ <Instruction Message Line  1> บ  
+   บ Motorola Product Name           บ <Instruction Message Line  2> บ 
+   บ                                 บ <Status/Error message Line 1> บ  
+   บ  <Menu Pathname>                บ <Status/Error message Line 2> บ 
+   ฬอออออออออออออออออออออออออออออออออสอออออออออออออออออออออออออออออออน 
+   บ            <  Screen  Data  Entry  /  Display  Area   >         บ  
+   ำฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฤฝ 
+    F1     F2     F3     F4     F5      F6      F7     F8    F9   F10
+    HELP                <brief function key operation>           EXIT 
+
+  F1 - Displays text help file for this menu.
+
+  F2 - Displays the available keys for this menu.
+
+  F3 - READ/PROGRAM Pager
+       This section allows you to read and change a  pager's  options 
+       and  configuration.  Selecting  this option will try to read a 
+       pager   connected  to  the   Motorola   Universal  Programming  
+       Interface.
+
+       After  the  contents  have  been  read  from  the  pager  the 
+       READ/PROGRAM menu will be displayed.
+
+       If a pager is not connected,  an error message  is  displayed, 
+       then you may proceed to the READ/PROGRAM menu if desired.
+  
+  F4 - RETRIEVE an Archive File  
+       This   section   allows  you  to  retrieve  one  of  the  pager 
+       configurations which you have saved to  disk.  If  you  have  a 
+       problem with a specific pager, you can recall the configuration 
+       file  from  disk  and  program  a  new  pager with the original 
+       options.  This feature also allows you  to  retrieve  a  common 
+       configuration from one of your template files and program a new 
+       pager with less effort.  
+          The files are stored in the \MEMOEXP\ARCHIVE.DIR directory.
+
+  F9 - SETUP computer configuration
+       This section allows you to change your computer configuration.  
+       You may change the communications port,  used  to  communicate 
+       with  the Motorola  Universal Programming  Interface,  and the  
+       software password.  
+
+ F10 - EXIT to DOS
+       Will exit the software and return to the DOS prompt.  
+MAIN MENU KEYS
+          F1......................... Help
+          F2......................... Key Help
+          F3......................... READ/PROGRAM a Pager
+          F4......................... RETRIEVE an Archive File
+          F9......................... SETUP
+          F10........................ Exit to DOS
+          ENTER ..................... Process selected options    
+          DOWN Arrow ................ Advance to next data area
+          UP Arrow .................. Backup to previous data area 
+
+SCROLLING DISPLAY
+  When this option is set to Yes,  the Scrolling Display feature will
+  be selectable in the pager.  
+
+MESSAGE FORMATTING  
+  When  this option is selected,  the pager will automatically insert 
+  dashes when  displaying  certain  messages.  The  message  must  be 
+  exactly  10  characters  long  and  must  not  already  contain any  
+  formatting  characters.  If  the  option is  not selected  then the
+  terminal must format all messages.  
+
+  Note:  This  option  is  not  available  when there  are no Numeric 
+  function  types on  Code A  or  Code B.  Also,  this option and the 
+  PRC Character Set  option may  not be set  to Yes at the same time.
+
+NAVIGATIONAL KEYS 
+  F1......................... Help
+  F2......................... Key Help
+  F6......................... Reset current field to default   
+  F7 or Page UP.............. Backup to previous menu
+  F8 or Page DOWN............ Advance to next menu
+  F10 or ESC................. Exit to Main menu
+             
+  ENTER or DOWN Arrow ....... Advance to next field
+  UP Arrow .................. Backup to previous field 
+  LEFT Arrow ................ Move cursor left
+  RIGHT Arrow................ Move cursor right
+  TAB........................ Advance to next column  (when exists)
+  Shift+TAB.................. Backup to previous column (when exists)
+  HOME....................... Move to first field
+  END........................ Move to last field
+
+OTA ENABLED
+  When this option is set to Yes, the pager will be capable of
+  receiving Over-the-Air (OTA) programming pages on an
+  Alphanumeric function only.  An Alphanumeric function must
+  be selected in order to activate this option in the pager.
+
+OUT OF RANGE
+  When the pager is outside the coverage area of  the  paging  system 
+  continuously  for  the  time selected,  the 'Out-of-Range' icon  is 
+  displayed.  This option allows the user to select the out of  range 
+  time  limit.  If the time selected is 'None',  then this feature is 
+  disabled.  
+
+
+PAGER CODES
+  The Code of your pager is actually the address of the  pager.  This 
+  address  is  an  identifier  which allows the pager to decide which 
+  messages being transmitted are intended for it.  
+
+  For POCSAG pagers:
+     - The address must be 7 digits long (valid digits are 0 - 9). 
+     - Code A and Code B addresses must be in the same frame.
+     - A valid POCSAG address must be in one of the following ranges:
+                   0000008 - 2007663
+                   2007672 - 2045055
+                   2045064 - 2097143
+
+  If you violate any of the restrictions, the program will notify you 
+  of the problem.  Closer inspection of  the  codes  may  indicate  a 
+  mistyped  code.  If  this  does not seem to be the problem,  please 
+  contact someone who is knowledgeable about the technical aspects of 
+  code assignments.  
+
+PAGER PASSWORD
+  For security purposes your pager has been equipped with a password.  
+  For optimum pager security,  each pager should be assigned its  own 
+  unique   password.   This  minimizes  the  possibility  of  someone 
+  tampering with your pagers.  Assigning a  common  password  to  all 
+  your pagers should be discouraged since someone who wants to tamper 
+  with  your  pagers  would only have to know a single password to do 
+  so.  
+
+  The Pager Password is 10 characters long and  may  consist  of  any 
+  combination of A-Z, 0-9 and space.  
+
+PAGER PASSWORD REQUIRED
+  For  security  purposes  your  pager  has been assigned a password.  
+  Activation of this option will require the password to  be  entered 
+  when you are reading or programming the pager.  
+
+  This  option  restricts  reading  and programming the pager to only 
+  those who know the pager's password.  
+
+PEOPLES REPUBLIC of CHINA  
+  When selected,  the pager will use a special  Peoples  Republic  of 
+  China message character set.  
+
+  Note:  This  option  is  not  available  when  there are no Numeric 
+  function types on Code A or Code B.  Also,  this  option  and   the 
+  Message Formatting option  may  not be set to Yes at the same time.
+
+PRIORITY FUNCTIONS
+  This  field  determines  if  each function has Priority Override or 
+  not.  
+
+  When a function has Priority Override, an incoming page will always 
+  alert audibly ( unless the pager is in the Completely Silent mode).  
+  Priority Override can be selected on any of the pager's addresses.  
+
+PRODUCT PATH
+  This is the full pathname of the directory in  which  the  Motorola 
+  Programming   Software  files   are  located.  This   parameter  is 
+  initialized only during software installation.  
+
+PROGRAM PAGER MENU
+  F1 - General HELP for this Menu. 
+
+  F2 - Available keys for this menu.
+
+  F4 - PROGRAM Pager
+          Selecting this option will program the pager  options  with 
+          the changed values.  
+
+  F5 - PRINT Configuration 
+          Pressing  this  key  will  produce  a hardcopy of the pager 
+          options.  This printout will be sent to a printer connected 
+          to LPT1:.  
+
+  F6 - SAVE Configuration 
+          Selecting this option will save the pager configuration  to 
+          an archive file for future use.  
+
+  F7 - PREVIOUS Menu 
+          Pressing this key will take you back to the previous menu.  
+
+  F8 - NEXT Menu 
+          Pressing this key will advance you to the next menu.
+
+ F10 - EXITS to MAIN
+          Returns to the Main Menu.  
+
+PROGRAM PAGER MENU KEYS 
+          F1......................... Help
+          F2......................... Key Help
+          F4......................... PROGRAM a Pager
+          F5......................... PRINT Pager Configuration
+          F6......................... SAVE Pager Configuration
+          F7 or Page UP.............. Backup to previous menu
+          F8 or Page DOWN............ Advance to next menu    
+          F10 or ESC................. Exit to MAIN                
+          ENTER ..................... Process selected options    
+          DOWN Arrow ................ Advance to next data area
+          UP Arrow .................. Backup to previous data area 
+READ PROGRAM MENU 
+  F1 - General HELP for this Menu.
+
+  F2 - Available Keys for this Menu. 
+
+  F3 - PROGRAM Sequential pagers
+          This  section allows you to select the options you want for 
+          a group of pagers.  The Inventory Control Number and  Pager 
+          Codes  which  you  enter  will be automatically incremented 
+          each  time  through  the  programming   sequence.   As   in 
+          programming  single  pagers,  you  may  change  any  of the 
+          options, program a pager, save the configuration to disk or 
+          print the configuration.  Pressing F10 or ESC at any of the 
+          menus will terminate the sequential programming and  return 
+          you to the Main menu.  
+
+  F4 - PROGRAM a Single pager
+          This  section  allows you to select the options you want in 
+          your pager.  You may then choose to program a  pager,  save 
+          the configuration to disk, or print the configuration.  
+
+ F10 - EXIT to MAIN
+          Returns to the Main Menu. 
+READ PROGRAM MENU KEYS 
+          F1......................... Help
+          F2......................... Key Help
+          F3......................... Program SEQUENTIAL
+          F4......................... Program a SINGLE Pager
+          F10 or ESC................. Exit to MAIN
+          ENTER ..................... Process selected options 
+          Down Arrow ................ Advance to next data area
+          UP Arrow .................. Backup to previous data area
+
+RECEIVER TYPE
+  This option  allows the user  to change the Receiver Type  setting.
+  The pager  must be equipped with the selected receiver  in order to 
+  to operate properly.
+
+REMINDER ALERT ENABLE
+  Choosing  this option causes the pager to remind you when there are 
+  unread pages in memory.  An alert will occur  every  2  minutes  if 
+  there  are  unread  pages.  If  the  pager is in the audible mode a 
+  chirp will sound.  If the pager is in the silent mode the  vibrator 
+  will be turned 'On' during this period.  In Completely Silent mode, 
+  this option is deactivated.  
+
+SEQUENTIAL LOCKOUT
+  For  wide  area  coverage  some  systems  use multiple transmitters 
+  located throughout the coverage area.  By  transmitting  the  pager 
+  information  sequentially  from  one  station  to  the  next,   the 
+  likelihood that the pager will receive the information is high.  By 
+  setting a sequential lockout time,  the pager will ignore duplicate 
+  transmissions  within that time period and will not alert more than 
+  once.  
+
+SOFTWARE PASSWORD
+  To protect your Programming Software from unauthorized use, you may 
+  put a password on the software.  You may remove  the  password  for 
+  this  program  or you can change the password to something new.  If 
+  you leave this area blank, you will not need to enter a password to 
+  execute this program.  Be sure to save the new configuration  using 
+  F8 before exiting.  
+
+SWAP READ/SELECT BUTTONS
+  The  setting in  this  field  determines  how  the  Read and Select 
+  buttons are assigned in the pager.   Setting this option to No will
+  assign the left-most button as  the Read button and  the right-most 
+  button as the Select button. Setting this option to Yes will assign 
+  the left-most button as the Select button and the right-most button 
+  as the Read button.
+
+TIME STAMPING
+  With this option selected,  each message  will be stamped  with the
+  time of day that the message was received,  which will be displayed
+  in the upper portion of the pager display.       
+END OF HELP 
+
