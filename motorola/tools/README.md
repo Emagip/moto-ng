@@ -12,7 +12,7 @@ All tools run with the project venv: `python3 -m venv .venv && .venv/bin/pip ins
 | `test_tatoo_prog.py` | Replays the real MEMOEXP capture through a fake pager. It checks byte-identical TX, checksum rejection and the password stop. |
 | `test_serial_tap.py` | Loop-mode self-test for the tap. |
 
-First real-hardware read:
+First real-hardware read (verified 2026-12-01: identical codeplug, TX byte-identical to MEMOEXP, 3.6 s; see `../captures/2026-12-01_native_read1.log`):
 
 ```sh
 .venv/bin/python motorola/tools/tatoo_prog.py read --port /dev/ttyUSB0 \
