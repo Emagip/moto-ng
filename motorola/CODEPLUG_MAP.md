@@ -56,16 +56,16 @@ It differs from a raw pager read in two ways:
 | 0x43 | 32 bits | FREQUENCY, **packed BCD** with the leading "4" implied for UHF **[T][V]** | `46 61 75 00` = 466.17500 MHz. **[H]** The hundreds digit comes from the bandsplit |
 | 0x47–0x4C | bytes | ? (internal) | `00 10 10 0B 09 01` |
 | 0x4D | 7/1 | ? | |
-| 0x4D | 6/3 | CODING FORMAT (POCSAG 512/1200/2400) **[T]** | value 2. **[H]** That means POCSAG 2400 if the order is 512, 1200, 2400 |
+| 0x4D | 6/3 | CODING FORMAT, one-hot: **1 = 512, 2 = 1200, 4 = 2400** **[T][D]** | 2 = **POCSAG 1200** |
 | 0x4D | 3/1 | ? Changes when Code A changes **[D]** | 0 → 1 in CODECHAN |
 | 0x4D | 2/1, 1/1, 0/1 | ? | |
-| 0x4E | 80 bits | **PAGER CODE A**, encoded (not ASCII or BCD) **[T][D]** | `E4 DB C1 B1 09 79 4F 84 21 EA` |
+| 0x4E | 80 bits | **PAGER CODE A**: the 4 POCSAG address codewords, one per function (see below) **[T][D]** | `E4 DB C1 B1 09 79 4F 84 21 EA` = address 81628, i.e. **RIC 0653027** (frame 3). That's the middle of the ARP `7106530272` |
 | 0x58 | 80 bits | **PAGER CODE B**, encoded; `FF…` = none **[T][V]** | empty |
 | 0x62 | 7/2, 5/2, 3/2, 1/2 | FUNCTION TYPES code A, fn1..fn4 (X/T/N/A) **[T]** | `BF` |
 | 0x63 | 7/2 … 1/2 | FUNCTION TYPES code B, fn1..fn4 (X/T/N/A/M) **[T]** | `00` |
-| 0x65 | 7/8 | ? (derived) **[T]** | `06` |
-| 0x66, 0x67 | 7/8 each | ? Derived from Code A **[D]** | `5B 83` → `02 E3` in CODECHAN |
-| 0x69, 0x6A, 0x6B | 7/8 each | ? (derived) **[T]** | `EA 31 07` |
+| 0x64, 0x65 | 7/8 each | Derived from coding format **[D]** | `0A 06` (512: `05 08`, 2400: `0D 05`) |
+| 0x66, 0x67 | 7/8 each | Derived from **frame (RIC & 7) and coding format** **[D]**. **[H]** A timer reload for the frame position | frame 3 / 1200 = `5B 83`, frame 7 / 1200 = `DB 03`, CODECHAN (probably frame 0) = `02 E3`. 512/2400 baud also change them |
+| 0x68–0x6B, 0x6E | bytes | Derived from coding format **[D]** | `0C EA 31 07`, 0x6E=`4B` |
 | 0x6C | 6/1 (choice), 5, 4, 3/2 (derived), 1, 0 | ? | `81` |
 | 0x6D | 7/8 | ? (6 choices) **[T]** | `00` |
 | 0x71 | 12 chars | CUSTOM POWER UP SCREEN **[D][V]** | `"     TATOO  "` |
@@ -84,8 +84,34 @@ It differs from a raw pager read in two ways:
 | 0x8E | 7/8 | RECEIVER TYPE **[T]** | `07` |
 | 0x96–0xFF | | unused (`00`) **[V]** | |
 
+## Pager code encoding (solved)
+For RIC `r`, let address = `r >> 3` and frame = `r & 7`. For each function `f` = 0..3, build the standard POCSAG address
+codeword `cw_f` = flag 0, the 18 address bits, the 2 function bits, BCH(31,21) parity and even parity.
+**Every stored byte is bit-reversed** (LSB first), and the field layout is:
+
+    [ rev(cw0[31:24]), rev(cw0[23:16]),            # identical for all 4 functions
+      rev(cw0[15:8]), rev(cw1[15:8]), rev(cw2[15:8]), rev(cw3[15:8]),
+      rev(cw0[7:0]),  rev(cw1[7:0]),  rev(cw2[7:0]),  rev(cw3[7:0]) ]
+
+- The frame is **not** stored in the code field. It is implied by bytes 0x66–0x67 (and 0x4D bit 3?).
+- Empty code = `FF × 10`. MEMOEXP archives write `"None\0"` instead.
+- Implemented and self-checked in `tools/codeplug.py`, which reproduces RICs 1234567, 1111111, 2097143 and the pager's 0653027 exactly.
+
+## Single-option archive diffs (2026-12-01)
+These confirm the descriptor table:
+- MSGFORM 0x01 bit 4; TIMESTMP 0x01 bit 2; CTYPEA 0x01 bit 7
+- PRCSET 0x02 bit 6; OTA 0x02 bit 2; SWREADSE.L 0x02 bit 1
+- COMPSIL 0x02 bit 3 (forces 0x02 bit 4 and 0x88 bit 5 off)
+- AONOFF 0x88 bit 6; SCRLDISP 0x89 bit 7; INTLDATE 0x89 bit 4; HEARIMP 0x89 bit 5
+- ALLENGHT 0x03 bits 2–1: 01 → 10
+- SEQL1 0x05: 00 → 1E; OUTR7 0x06: E9 → E5
+
+⚠ **Label swap.** The user's file *ALARM* toggled 0x02 bit 4, which MEMOEXP's table calls REMINDER ALERT ENABLE. *REMALERT*
+toggled 0x88 bit 5, which the table calls ALARM. COMPSIL's forced-off fields match the table, so the file names are probably
+swapped. Files saved after 19:36 also carry those two changes as leftovers.
+
 ## Open questions
-- **Pager code encoding.** A 7-digit RIC becomes 10 bytes, plus derived bytes at 0x4D bit 3 and 0x66–0x67.
-  Next: get the displayed before/after values of Code A from MEMOEXP and trace the encoder in `193E:024A`.
-- **Coding format value order** (which number means 512, 1200 or 2400).
+- **Formula for 0x66–0x67 (and 0x4D bit 3)** from frame and baud rate. Collect archives `A0653020`…`A0653027` (frames 0–7).
+- **Function-type values** (which of 0–3 means T/N/A/M). Yours: A = `[2,3,3,3]`.
+- **Choice encodings** for 0x05, 0x06 and 0x03.
 - **Labels for the `?` fields.** Use one-field-at-a-time archive diffs.
