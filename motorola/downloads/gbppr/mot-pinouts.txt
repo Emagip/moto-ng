@@ -1,0 +1,39 @@
+Bravo Plus, Classic, LifeStyle  
+                    ____________________  
+                   /          1 2 3     \
+                   |  bat               |
+                   |____________________|
+Pin 1 is ground
+Pin 2 is out
+Pin 3 is in
+
+
+Bravo Express is
+                    ______________________
+                   /  ___________         \
+                   | |           |        |
+                   | |___________|        |
+                   |               1 2 3  |
+                   |               / / /  |
+                   \______________________/ 
+                   
+Pin 1 is out
+Pin 2 is in 
+Pin 3 is ground
+
+
+Advisor
+                  _/------------\________
+                 |                 1 2 3 |    (Face up, looking at left end)
+                 |_______________________|
+
+1 - Data TO pager
+2 - Data FROM pager
+3 - Ground
+
+
+Pro Encore/Bravo FLX - pin 1 is ground, pin 2 is data - rx & tx. Try tying
+the tx and rx pins on the programmer together with a 3K ( you may have to
+play with this value) resistor, and connect the rx pin to the rx pin on
+the pager. connect grounds. (paraphrased from post on tnn.comm.pager by
+pmw5@cornell.edu)
