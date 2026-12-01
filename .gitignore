@@ -8,3 +8,4 @@ motorola/captures/raw/
 *.dosbox-x.log
 stderr.txt
 stdout.txt
+motorola/re/build/
