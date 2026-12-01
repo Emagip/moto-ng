@@ -79,12 +79,35 @@ Notation: `PC→` is a byte sent by the PC and `←P` is a byte from the pager. 
 
 **Codeplug size: 256 bytes.** **[C]** The buffer is `DS:9CA1`, read and written as exactly 0x100 bytes.
 
+## 4b. Confirmed by live capture (2026-12-01, `captures/2026-12-01_read_x2_original.log`)
+These come from two F3 READs of the user's Tatoo 21, made through DOSBox-X nullmodem and `serial_tap.py` with a 3.3 V USB-UART.
+The two codeplugs were identical, and both checksums were OK.
+- **Echo:** none. The interface has split TX and RX.
+- **Wake reply to `AA`:** `BB`. The ID block follows immediately and arrives about 1.2 s after `AA`.
+- **Type:** `0x0A` (10). **Variant:** `"E1"` (Europe 1, French). **ICN:** 10 spaces.
+- **Serial:** sent **reversed** (`"5H73AYI327"` = label `723IYA37H5`).
+- **Status:** `C1`, so no password is set.
+- **RAM routine #1 result:** `42` ('B'). The password field was sent as 10 × `00`.
+- **RAM routine #2 result:** `49` ('I').
+- **Codeplug read timing:** after `5A`, the first byte arrives +11 ms and byte 257 arrives +1.077 s. That's simply wire speed (257 × 10 bits at 2400 baud = 1.07 s).
+  The 2 s total timeout therefore leaves only about 0.9 s of margin. The earlier −223 with `directserial` was most likely byte loss or latency in that path. **Use the nullmodem + tap path.**
+- **Session:** `AA` → ID → upload #1 → `42` → upload #2 → `49` → `5A` → 256 + 1 → `C1`. Total about 4 s.
+
+First look at the codeplug. Everything below is **[H]** until confirmed by field diffs.
+| offset | content |
+|---|---|
+| 0x2E | `06`, then 0x2F–0x38 = `723IYA37H5`: the serial, stored forwards |
+| 0x39–0x42 | 10 spaces: Inventory Control Number |
+| 0x1F–0x2D | `&)PHAA31P8A3OB6`: unknown, possibly a factory or model code |
+| 0x71–0x7C | `"     TATOO  "`: probably the custom power-up screen text |
+| 0x96–0xFF | all `00`: unused |
+
 ## 5. Next reverse-engineering steps
 - [ ] Map codeplug offsets to fields (RIC A/B, baud, function types, options, power-up text, crystal drift):
   - **Statically:** trace the UI field handlers that read and write `DS:9CA1+n`.
   - **Dynamically:** read the pager, change one field in MEMOEXP, write to a *file archive* (F6) only,
     and diff the archive files. This needs no pager writes.
-- [ ] Confirm the ID-block and echo behaviour with a live capture (`tools/serial_tap.py`).
+- [x] Confirm the ID-block and echo behaviour with a live capture (`tools/serial_tap.py`): done, see 4b.
 - [ ] Find out how the pager enters this mode. The UPA notes say "pager is off and properly seated", and the
   wake byte `AA` is sent while the pager is off. **[H]** Its boot ROM listens on the programming contacts at power-up or while off.
 
