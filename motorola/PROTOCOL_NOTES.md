@@ -160,3 +160,23 @@ Only the 256-byte reply failed to arrive in full within 2 s.
 | −92 | Crystal Drift value out of range |
 | −1…−9 | RIC/code validation (7 digits, ranges 8–2007663, 2007672–2045055, 2045064–2097143, A & B in same frame) |
 | −50…−73 | Frequency validation (bandsplit, synthesized VHF/280/900 rules) |
+
+## 7. Write path details (static analysis, 2026-12-01)
+- **Where the routines run.** The RAM routines execute at **$0100**: the self-check sums `$0100+x` and compares with `$0196` / `$01C7`.
+  The `00 A1` in the upload header is therefore **not** the load address. **[H]** It's a ROM loader parameter.
+- **Disassembly caveat.** Capstone 5's M680X backend **swaps BSET/BCLR** for the 6805: `1A b4` is BSET 5 but shows as "bclr 5".
+  Read 6805 listings with that in mind.
+- **Program command `A7` (routine #2 at $015C):**
+  - BSET 5,$B4 marks the first half. It receives 128 bytes into RAM $0300–$037F and sums them.
+  - It then receives the sum byte.
+    - If the sum is wrong, it sends `93` and jumps to ROM ($4000). The session must be restarted.
+    - If the sum is right, it writes the half to EEPROM through ROM calls $4011/$4017: first half → 0x00–0x7F, second half → 0x80–0xFF.
+      Then it sends `55`.
+  - After the first half it goes straight on to receive the second half; there's no second `A7`.
+  - After the second half it returns to the command loop ($0125), so a `5A` read-back can follow in the same session. That's what MEMOEXP does.
+- **Before programming, MEMOEXP forces byte 0x2E = 0x06** (descriptor `DS:0FCE`, set at `1811:057F`). That's the codeplug format/version byte.
+  `tatoo_prog` refuses any image where it isn't 0x06.
+- **Implementation.** `tools/memoexp_proto.py::write_codeplug`.
+  - Tested against `tools/sim_pager.py`, a protocol-level simulator of the above, with fault injection:
+    NAK, corrupted EEPROM byte, and the pager going silent mid-write.
+  - The write path has **not yet** been compared with a real MEMOEXP program capture.

@@ -17,7 +17,9 @@ import types
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+import codeplug  # noqa: E402
 import memoexp_proto as proto  # noqa: E402
+import sim_pager  # noqa: E402
 import parse_capture  # noqa: E402
 import tatoo_prog  # noqa: E402
 
@@ -129,8 +131,115 @@ def main() -> int:
     print(f"[3] password set: rc={rc} saved={files} sent after ident={sent_after_ident.hex(' ')}")
     ok &= rc == 1 and not files and sent_after_ident == b"\xC1"  # only the END byte, no uploads
 
+    ok &= write_tests()
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
+
+
+# ------------------------------------------------------------------ write path, against SimPager
+ROUTINES = proto.load_routines(tatoo_prog.DEFAULT_EXE)
+ORIG = open(ORIGINAL, "rb").read()
+
+
+def wargs(td, **kw):
+    base = dict(exe=tatoo_prog.DEFAULT_EXE, port="SIM", log=None, out=td, quiet=True, dry_run=False, yes=True,
+                ric=None, ric_b=None, functions_a=None, functions_b=None, powerup=None, inventory=None, set=None,
+                allow_unconfirmed=False, any_serial=False)
+    base.update(kw)
+    return types.SimpleNamespace(**base)
+
+
+def run_write(sim, image_file=None, **kw):
+    import contextlib, io
+    with tempfile.TemporaryDirectory() as td:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            rc = tatoo_prog.cmd_write(wargs(td, **kw), port=sim, image_from_file=image_file)
+        return rc, sorted(os.listdir(td)), out.getvalue()
+
+
+def check(label, cond, detail=""):
+    print(f"[W] {label}: {'ok' if cond else 'FAILED'} {detail}")
+    return cond
+
+
+def write_tests() -> bool:
+    ok = True
+    # read via simulator == eeprom
+    sim = sim_pager.SimPager(ORIG, ROUTINES)
+    ident, cp = proto.read_codeplug(proto.Link(sim), *ROUTINES)
+    ok &= check("sim read", cp == ORIG and ident.serial == "723IYA37H5")
+
+    # power-up text change
+    sim = sim_pager.SimPager(ORIG, ROUTINES)
+    rc, files, out = run_write(sim, powerup="  HELLO")
+    ok &= check("write power-up", rc == 0 and sim.eeprom[0x71:0x7D] == b"  HELLO     " and sim.writes == 2
+                and any("before-write" in f for f in files) and any("after-write" in f for f in files),
+                f"rc={rc} files={files}")
+    changed = [i for i in range(256) if sim.eeprom[i] != ORIG[i]]
+    ok &= check("  only power-up bytes changed", all(0x71 <= i < 0x7D for i in changed), str([hex(i) for i in changed]))
+
+    # RIC change, frame bytes follow; decoder agrees
+    sim = sim_pager.SimPager(ORIG, ROUTINES)
+    rc, _, out = run_write(sim, ric="1234567", functions_a="AAAA")
+    ok &= check("write RIC 1234567 + AAAA", rc == 0 and tatoo_prog.ced.get_ric(sim.eeprom, "A") == 1234567
+                and sim.eeprom[0x62] == 0xFF and sim.eeprom[0x66:0x68] == b"\xDB\x03", f"rc={rc}")
+
+    # restore original afterwards
+    rc, _, _ = run_write(sim, image_file=ORIGINAL)
+    ok &= check("restore original", rc == 0 and bytes(sim.eeprom) == ORIG, f"rc={rc}")
+
+    # dry run and refused confirmation write nothing
+    sim = sim_pager.SimPager(ORIG, ROUTINES)
+    rc, _, _ = run_write(sim, powerup="X", dry_run=True)
+    ok &= check("dry run writes nothing", rc == 0 and sim.writes == 0 and "program" not in sim.log)
+    sim = sim_pager.SimPager(ORIG, ROUTINES)
+    tatoo_prog.input = lambda prompt="": "no"
+    rc, _, _ = run_write(sim, powerup="X", yes=False)
+    del tatoo_prog.input
+    ok &= check("unconfirmed writes nothing", rc == 1 and sim.writes == 0 and "program" not in sim.log)
+
+    # no-op edit
+    sim = sim_pager.SimPager(ORIG, ROUTINES)
+    rc, _, out = run_write(sim, powerup="     TATOO")
+    ok &= check("no-op detected", rc == 0 and sim.writes == 0 and "Nothing to write" in out)
+
+    # invalid edits refused before programming
+    for kw, why in ((dict(ric_b="0653036"), "frame mismatch"), (dict(ric="2007665"), "sync-word RIC"),
+                    (dict(powerup="0653027"), "code in power-up"), (dict(set=["disable_pager=on"]), "unsupported flag"),
+                    (dict(set=["ota=on"], functions_a="NNNN"), "OTA without alpha")):
+        sim = sim_pager.SimPager(ORIG, ROUTINES)
+        rc, _, out = run_write(sim, **kw)
+        ok &= check(f"refused: {why}", rc == 1 and sim.writes == 0 and "program" not in sim.log, out.strip().splitlines()[-1][:90])
+
+    # password pager: nothing beyond ident
+    sim = sim_pager.SimPager(ORIG, ROUTINES, password=True)
+    rc, _, _ = run_write(sim, powerup="X")
+    ok &= check("password pager untouched", rc == 1 and sim.writes == 0 and not any("pwd" in e for e in sim.log))
+
+    # restore from a different pager / from an archive refused
+    with tempfile.TemporaryDirectory() as td:
+        other = bytearray(ORIG); other[0x2F:0x39] = b"000AAA0000"
+        pth = os.path.join(td, "other.bin"); open(pth, "wb").write(other)
+        sim = sim_pager.SimPager(ORIG, ROUTINES)
+        rc, _, _ = run_write(sim, image_file=pth)
+        ok &= check("restore other-pager image refused", rc == 1 and sim.writes == 0)
+    arch = os.path.join(REPO, "motorola/dosbox_c/MEMOEXP/ARCHIVE.DIR/ORIGINAL")
+    sim = sim_pager.SimPager(ORIG, ROUTINES)
+    rc, _, _ = run_write(sim, image_file=arch)
+    ok &= check("restore from MEMOEXP archive refused", rc == 1 and sim.writes == 0)
+
+    # faults during programming
+    sim = sim_pager.SimPager(ORIG, ROUTINES, nak_half=1)
+    rc, _, out = run_write(sim, powerup="X")
+    ok &= check("NAK on half 1 -> error + restore hint", rc == 4 and "restore" in out and sim.writes == 0)
+    sim = sim_pager.SimPager(ORIG, ROUTINES, corrupt_write_byte=0x75)
+    rc, _, out = run_write(sim, powerup="X")
+    ok &= check("corrupted EEPROM byte caught by read-back", rc == 4 and "0x75" in out)
+    sim = sim_pager.SimPager(ORIG, ROUTINES, stop_after_half=1)
+    rc, _, out = run_write(sim, powerup="X")
+    ok &= check("pager silent after half 1 -> error + restore hint", rc == 4 and "restore" in out)
+    return ok
 
 
 if __name__ == "__main__":
