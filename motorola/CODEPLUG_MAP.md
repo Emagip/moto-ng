@@ -61,10 +61,10 @@ It differs from a raw pager read in two ways:
 | 0x4D | 2/1, 1/1, 0/1 | ? | |
 | 0x4E | 80 bits | **PAGER CODE A**: the 4 POCSAG address codewords, one per function (see below) **[T][D]** | `E4 DB C1 B1 09 79 4F 84 21 EA` = address 81628, i.e. **RIC 0653027** (frame 3). That's the middle of the ARP `7106530272` |
 | 0x58 | 80 bits | **PAGER CODE B**, encoded; `FF…` = none **[T][V]** | empty |
-| 0x62 | 7/2, 5/2, 3/2, 1/2 | FUNCTION TYPES code A, fn1..fn4 (X/T/N/A) **[T]** | `BF` |
-| 0x63 | 7/2 … 1/2 | FUNCTION TYPES code B, fn1..fn4 (X/T/N/A/M) **[T]** | `00` |
+| 0x62 | 7/2, 5/2, 3/2, 1/2 | FUNCTION TYPES code A, fn1..fn4: **0 = X, 2 = N, 3 = A**, 1 = T (inferred) **[T][V]** | `BF` = **NAAA** (matches MEMOEXP screen) |
+| 0x63 | 7/2 … 1/2 | FUNCTION TYPES code B, fn1..fn4 (X/T/N/A/M; M encoding unknown) **[T][V]** | `00` = XXXX |
 | 0x64, 0x65 | 7/8 each | Derived from coding format **[D]** | `0A 06` (512: `05 08`, 2400: `0D 05`) |
-| 0x66, 0x67 | 7/8 each | Derived from **frame (RIC & 7) and coding format** **[D]**. **[H]** A timer reload for the frame position | frame 3 / 1200 = `5B 83`, frame 7 / 1200 = `DB 03`, CODECHAN (probably frame 0) = `02 E3`. 512/2400 baud also change them |
+| 0x66, 0x67 (+ 0x4D bit 3) | bytes | **Frame position**, from frame = RIC & 7 and coding format. See the frame table below **[D]** | `5B 83` = frame 3 |
 | 0x68–0x6B, 0x6E | bytes | Derived from coding format **[D]** | `0C EA 31 07`, 0x6E=`4B` |
 | 0x6C | 6/1 (choice), 5, 4, 3/2 (derived), 1, 0 | ? | `81` |
 | 0x6D | 7/8 | ? (6 choices) **[T]** | `00` |
@@ -97,6 +97,25 @@ codeword `cw_f` = flag 0, the 18 address bits, the 2 function bits, BCH(31,21) p
 - Empty code = `FF × 10`. MEMOEXP archives write `"None\0"` instead.
 - Implemented and self-checked in `tools/codeplug.py`, which reproduces RICs 1234567, 1111111, 2097143 and the pager's 0653027 exactly.
 
+## Frame table (POCSAG 1200), from archives A0653020…A0653027
+| frame | 0x66 | 0x67 | 0x4D bit 3 |
+|---|---|---|---|
+| 0 | 02 | E3 | 1 |
+| 1 | 1B | C3 | 0 |
+| 2 | 3B | A3 | 0 |
+| 3 | 5B | 83 | 0 |
+| 4 | 7B | 63 | 0 |
+| 5 | 9B | 43 | 0 |
+| 6 | BB | 23 | 0 |
+| 7 | DB | 03 | 0 |
+
+- Frames 1–7: 0x66 = 0x1B + 0x20·(f−1) and 0x67 = 0xE3 − 0x20·f. Frame 0 is a special case.
+- At frame 3, 512 baud gives `64 8C` and 2400 gives `53 7B`. Both need their own 8-frame tables before a tool may write those speeds.
+- Codes A and B must share a frame (MEMOEXP rule −8), so one set of frame bytes serves both.
+
+The MEMOEXP "Frequency Options Menu" screenshot is in `screenshots/`. It shows Code A 0653027, None; functions NAAA / XXXX; POCSAG 1200;
+Dual Conversion receiver; 466.1750; power-up "TATOO".
+
 ## Single-option archive diffs (2026-12-01)
 These confirm the descriptor table:
 - MSGFORM 0x01 bit 4; TIMESTMP 0x01 bit 2; CTYPEA 0x01 bit 7
@@ -111,7 +130,7 @@ toggled 0x88 bit 5, which the table calls ALARM. COMPSIL's forced-off fields mat
 swapped. Files saved after 19:36 also carry those two changes as leftovers.
 
 ## Open questions
-- **Formula for 0x66–0x67 (and 0x4D bit 3)** from frame and baud rate. Collect archives `A0653020`…`A0653027` (frames 0–7).
-- **Function-type values** (which of 0–3 means T/N/A/M). Yours: A = `[2,3,3,3]`.
+- **Frame tables for 512 and 2400 baud** (only 1200 is tabulated).
+- **Function type T = 1** needs confirming, and **M (maildrop)** encoding on code B is unknown.
 - **Choice encodings** for 0x05, 0x06 and 0x03.
 - **Labels for the `?` fields.** Use one-field-at-a-time archive diffs.

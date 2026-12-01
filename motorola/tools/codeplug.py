@@ -76,7 +76,26 @@ def bcd_frequency(b: bytes) -> str:
 
 
 CODING_FORMAT = {1: "POCSAG 512", 2: "POCSAG 1200", 4: "POCSAG 2400"}  # confirmed by archive diffs
-FUNCTION_TYPE = {0: "X (inactive)", 1: "?1", 2: "?2", 3: "?3"}  # mapping of N/T/A/M still to confirm
+# Function type, 2 bits per function. N=2, A=3 confirmed (MEMOEXP shows "NAAA" for 0x62=BF); X=0 seen on code B.
+# T=1 is inferred. Code B also offers M (maildrop), whose encoding is unknown.
+FUNCTION_TYPE = {0: "X", 1: "T?", 2: "N", 3: "A"}
+
+# Frame-position bytes (0x66, 0x67, 0x4D bit 3) by frame = RIC & 7, for POCSAG 1200 only.
+# Taken from MEMOEXP archives A0653020..A0653027. Other baud rates use different values (not yet tabulated).
+FRAME_BYTES = {
+    2: {0: (0x02, 0xE3, 1), 1: (0x1B, 0xC3, 0), 2: (0x3B, 0xA3, 0), 3: (0x5B, 0x83, 0),
+        4: (0x7B, 0x63, 0), 5: (0x9B, 0x43, 0), 6: (0xBB, 0x23, 0), 7: (0xDB, 0x03, 0)},
+}
+
+
+def frame_of(cp: bytes):
+    """Return the frame number implied by 0x66/0x67/0x4D bit3, or None if unknown for this coding format."""
+    table = FRAME_BYTES.get(bits(cp, 0x4D, 6, 3), {})
+    key = (cp[0x66], cp[0x67], (cp[0x4D] >> 3) & 1)
+    for f, v in table.items():
+        if v == key:
+            return f
+    return None
 
 FLAGS = [  # (label, byte, bit) -- confirmed by one-option archive diffs unless noted
     ("Code A type (1=group?)", 0x01, 7),
@@ -120,14 +139,17 @@ def show(cp: bytes) -> None:
     print(f"Coding format      : {CODING_FORMAT.get(cf, f'unknown ({cf})')}")
     for name, off in (("Code A", 0x4E), ("Code B", 0x58)):
         addr, ok = decode_code_field(cp[off:off + 10])
+        frame = frame_of(cp)
         if addr is None:
             print(f"{name}             : {ok}")
-        else:
+        elif frame is None:
             print(f"{name}             : address {addr} -> RIC {addr * 8:07d}..{addr * 8 + 7:07d} "
-                  f"(frame from bytes 0x66/0x67, formula TBD){'' if ok else '  !! BCH check FAILED'}")
-    fa = [bits(cp, 0x62, 7 - 2 * i, 2) for i in range(4)]
-    fb = [bits(cp, 0x63, 7 - 2 * i, 2) for i in range(4)]
-    print(f"Function types A/B : {fa} / {fb}  (raw 0x62={cp[0x62]:02X} 0x63={cp[0x63]:02X}; value meaning TBD)")
+                  f"(frame unknown for this coding format){'' if ok else '  !! BCH check FAILED'}")
+        else:
+            print(f"{name}             : RIC {addr * 8 + frame:07d} (address {addr}, frame {frame})"
+                  f"{'' if ok else '  !! BCH check FAILED'}")
+    ft = lambda off: "".join(FUNCTION_TYPE[bits(cp, off, 7 - 2 * i, 2)][0] for i in range(4))
+    print(f"Function types A/B : {ft(0x62)} / {ft(0x63)}  (fn1..fn4; raw 0x62={cp[0x62]:02X} 0x63={cp[0x63]:02X})")
     print(f"Priority A/B       : {[bits(cp, 4, i, 1) for i in range(4)]} / {[bits(cp, 4, 4 + i, 1) for i in range(4)]}")
     print(f"Alert length       : {bits(cp, 0x03, 2, 2)}   Sequential lockout: 0x{cp[0x05]:02X}   Out of range: 0x{cp[0x06]:02X}")
     print(f"Frame/timing bytes : 0x64-0x6E = {cp[0x64:0x6F].hex(' ').upper()}")
