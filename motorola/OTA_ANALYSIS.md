@@ -124,3 +124,64 @@ Express accepts an adapted page. Say the word and I'll add it under `motorola/to
 - Motorola ADVSROTA R04.00.00 (ADVISOR Over-the-Air), archived — `motorola/advsrota/`, help files within.
 - MEMOEXP help (OTA enable rules) — `motorola/memoexp/HELP.DIR/Help.txt`.
 - POCSAG alpha message format — see RESEARCH.md sources.
+
+---
+
+## Update 2026-12-02: TAP/IXO handshake solved, first OTA payload captured
+
+The `tap_terminal_sim.py` capture now works end to end against ADVSROTA. The full exchange was
+reverse-engineered step by step (each stall fixed from the capture or the binary); see
+`motorola/captures/2026-12-02_ota_*.log` for the progression.
+
+**The exact IXO logon/transaction ladder ADVSROTA uses** (terminal = simulator):
+
+```
+device                         terminal (sim)
+  <--- (CR every ~2 s)         ID=<CR>                 login prompt
+  <ESC>PG1<CR>  --->                                   automatic-mode logon
+  <---                         <ESC>[p<CR>             IXO go-ahead ("proceed")
+  <STX>capcode<CR>payload<CR><ETX>ccc<CR> --->         one programming page
+  <---                         <ACK><CR><ESC>[p<CR>    accept + prompt next
+  <ESC><EOT><CR>  --->                                 end of session
+```
+
+- The go-ahead `<ESC>[p<CR>` (1B 5B 70 0D) was the key missing reply; ADVSROTA builds that exact
+  string at code `0bd5:1be7`, alongside `<ACK><CR>` and `<ESC><EOT><CR>`.
+- The TAP block checksum (sum of STX..ETX, 3 chars) **verified OK** on the captured block.
+- Capture of a one-option change (Advisor model `A03KLB5362AA`, capcode `0653027`):
+
+```
+pagerID = 0653027
+payload (81 chars):
+)&)KL5NEJJ4Q4OB61-82020202020202020202020202020202020202020&120PPNO&124PAON&&1?00
+```
+
+### First-pass structure of the payload
+- **Security field (16 chars):** `)&)` + 10 variable chars + `OB6`. **This is the same field the Memo
+  Express stores in its codeplug at 0x1E–0x2D.** Ours reads `)&)PHAA31P8A3OB6`; the Advisor's OTA page
+  carries `)&)KL5NEJJ4Q4OB6`. So the per-unit security value that an OTA page must carry is apparently the
+  value already sitting in the codeplug we can read — a strong lead for the Memo Express, though the
+  encoding/derivation is still unconfirmed.
+- **`&` is a data separator; `&&` is the end-of-data marker** (matches US5247519: processing ends on two
+  consecutive separators). After `&&` comes a short trailer `1?00` (checksum/terminator).
+- The long `020202…` run is a repeated-value data block (the nibble pairs decode to a constant), consistent
+  with a bulk field writing one value across an address range.
+
+### To decode the field mapping: capture-and-diff (same method as the wire codeplug)
+Each capture is one ADVSROTA "send". Make a **baseline** (one harmless change), then repeat changing **one**
+different setting each time, saving each to its own log. Diffing the payloads shows which bytes carry which
+setting, exactly as the archive diffs did for the hard-contact codeplug.
+
+Suggested runs (Advisor model `A03KLB5362AA`, capcode `0653027`, Direct/COM1):
+- `ota_base.log`     — change one option (e.g. a display toggle)
+- `ota_capcode.log`  — change the capcode only
+- `ota_option2.log`  — change a different single option
+- `ota_powerup.log`  — change the power-up text
+
+Start the simulator with a per-run log name, e.g.:
+`.venv/bin/python motorola/tools/tap_terminal_sim.py --log motorola/captures/raw/ota_base.log`
+
+### Scope reminder
+This is the **Advisor** OTA format. It is the reference for, not proof of, the Memo Express format, and OTA
+remains unusable on the Tatoo until it is enabled over the contacts (see the top of this file). The value here
+is understanding the format and confirming the security-field/codeplug link.

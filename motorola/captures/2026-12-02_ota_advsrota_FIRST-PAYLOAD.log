@@ -1,0 +1,566 @@
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+# sent prompt: CR, 'ID='
+  192.5355 <PG 0D
+# sent prompt: CR, 'ID='
+  193.0399 <PG 1B
+  193.0774 <PG 50
+  193.1109 <PG 47
+  193.1443 <PG 31
+# device selected automatic mode (<ESC>PG1<CR>); sent go-ahead CR
+  193.1758 <PG 0D
+  204.3324 <PG 0D
+  211.2642 <PG 0D
+  218.2395 <PG 0D
+  225.2143 <PG 0D
+  232.1898 <PG 0D
+  239.1669 <PG 0D
+  246.1415 <PG 0D
+  253.1180 <PG 0D
+  260.0933 <PG 0D
+  267.0689 <PG 0D
+  272.1209 <PG 04
+# received <EOT>: session end after 0 block(s)
+# sent prompt: CR, 'ID='
+  272.1594 <PG 0D
+# device selected automatic mode (<ESC>PG1<CR>); sent go-ahead CR
+  275.7919 <PG 0D
+  275.8290 <PG 1B
+  275.8621 <PG 50
+  275.8960 <PG 47
+  275.9295 <PG 31
+  275.9621 <PG 0D
+  283.9848 <PG 0D
+# device disconnected
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+   69.7607 <PG 0D
+# sent prompt: CR 'ID=' CR
+   70.2647 <PG 1B
+   70.3033 <PG 50
+   70.3364 <PG 47
+   70.3709 <PG 31
+# device selected automatic mode (<ESC>PG1<CR>); will re-send ID= for logon
+# sent prompt: CR 'ID=' CR
+   70.4038 <PG 0D
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+   79.4044 <PG 0D
+# logon line b''; sent go-ahead CR
+   79.4392 <PG 1B
+   79.4735 <PG 50
+   79.5075 <PG 47
+   79.5399 <PG 31
+   79.5732 <PG 0D
+# logon line b'\x1bPG1'; sent go-ahead CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+  108.7755 <PG 0D
+# logon line b''; sent go-ahead CR
+  108.8134 <PG 1B
+  108.8464 <PG 50
+  108.8801 <PG 47
+  108.9138 <PG 31
+  108.9462 <PG 0D
+# logon line b'\x1bPG1'; sent go-ahead CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# device disconnected
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+   63.4875 <PG 0D
+# sent prompt: CR 'ID=' CR
+   64.1913 <PG 1B
+   64.2285 <PG 50
+   64.2620 <PG 47
+   64.2953 <PG 31
+# device selected automatic mode (<ESC>PG1<CR>)
+# sent logon acceptance: '110 1.8' + banner + <CR><ACK><CR>
+   64.3296 <PG 0D
+   77.6023 <PG 0D
+   84.5776 <PG 0D
+   91.5533 <PG 0D
+   98.5285 <PG 0D
+  105.5034 <PG 0D
+  112.4791 <PG 0D
+  119.4552 <PG 0D
+  126.4304 <PG 0D
+  133.4067 <PG 0D
+  140.3810 <PG 0D
+  145.4352 <PG 04
+# received <EOT>: session end after 0 block(s)
+  145.4728 <PG 0D
+  180.2251 <PG 0D
+  187.1781 <PG 0D
+# device disconnected
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+   63.4977 <PG 0D
+# sent prompt: CR 'ID=' CR
+   64.2011 <PG 1B
+   64.2399 <PG 50
+   64.2719 <PG 47
+   64.3076 <PG 31
+# device selected automatic mode (<ESC>PG1<CR>)
+# sent logon version line '110 1.8<CR>'
+   64.3402 <PG 0D
+# sent <CR><ACK><CR>
+   95.2439 <PG 0D
+# sent <CR><ACK><CR>
+   97.1666 <PG 0D
+# sent <CR><ACK><CR>
+   99.0883 <PG 0D
+# sent <CR><ACK><CR>
+  101.0119 <PG 0D
+# sent <CR><ACK><CR>
+  102.9350 <PG 0D
+# sent <CR><ACK><CR>
+  104.8566 <PG 0D
+# sent <CR><ACK><CR>
+  106.7800 <PG 0D
+# sent <CR><ACK><CR>
+  108.7022 <PG 0D
+# sent <CR><ACK><CR>
+  110.6236 <PG 0D
+# sent <CR><ACK><CR>
+  112.5461 <PG 0D
+# sent <CR><ACK><CR>
+  112.5892 <PG 04
+# received <EOT>: session end after 0 block(s)
+  112.6274 <PG 0D
+# sent <CR><ACK><CR>
+  116.0764 <PG 0D
+# sent <CR><ACK><CR>
+  117.9842 <PG 0D
+# sent <CR><ACK><CR>
+# device disconnected
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+# sent prompt: CR 'ID=' CR
+   29.1562 <PG 0D
+   29.1924 <PG 1B
+   29.2263 <PG 50
+   29.2594 <PG 47
+   29.2941 <PG 31
+# device selected automatic mode (<ESC>PG1<CR>)
+# sent go-ahead <ESC>[p<CR>
+   29.3273 <PG 0D
+   29.3973 <PG 02
+   29.4349 <PG 30
+   29.4675 <PG 36
+   29.5018 <PG 35
+   29.5356 <PG 33
+   29.5677 <PG 30
+   29.6025 <PG 32
+   29.6350 <PG 37
+   29.6676 <PG 0D
+   29.7015 <PG 29
+   29.7354 <PG 26
+   29.7675 <PG 29
+   29.8019 <PG 4B
+   29.8350 <PG 4C
+   29.8682 <PG 35
+   29.9014 <PG 4E
+   29.9352 <PG 45
+   29.9690 <PG 4A
+   30.0022 <PG 4A
+   30.0351 <PG 34
+   30.0684 <PG 51
+   30.1021 <PG 34
+   30.1350 <PG 4F
+   30.1682 <PG 42
+   30.2008 <PG 36
+   30.2350 <PG 31
+   30.2667 <PG 2D
+   30.3015 <PG 38
+   30.3352 <PG 32
+   30.3682 <PG 30
+   30.4023 <PG 32
+   30.4356 <PG 30
+   30.4682 <PG 32
+   30.5021 <PG 30
+   30.5360 <PG 32
+   30.5675 <PG 30
+   30.6024 <PG 32
+   30.6351 <PG 30
+   30.6682 <PG 32
+   30.7025 <PG 30
+   30.7353 <PG 32
+   30.7684 <PG 30
+   30.8023 <PG 32
+   30.8346 <PG 30
+   30.8680 <PG 32
+   30.9015 <PG 30
+   30.9359 <PG 32
+   30.9677 <PG 30
+   31.0020 <PG 32
+   31.0352 <PG 30
+   31.0682 <PG 32
+   31.1023 <PG 30
+   31.1345 <PG 32
+   31.1676 <PG 30
+   31.2011 <PG 32
+   31.2344 <PG 30
+   31.2664 <PG 32
+   31.3030 <PG 30
+   31.3352 <PG 32
+   31.3684 <PG 30
+   31.4020 <PG 32
+   31.4352 <PG 30
+   31.4682 <PG 32
+   31.5025 <PG 30
+   31.5353 <PG 32
+   31.5683 <PG 30
+   31.6023 <PG 32
+   31.6354 <PG 30
+   31.6683 <PG 26
+   31.7029 <PG 31
+   31.7348 <PG 32
+   31.7685 <PG 30
+   31.8018 <PG 50
+   31.8359 <PG 50
+   31.8684 <PG 4E
+   31.9023 <PG 4F
+   31.9350 <PG 26
+   31.9687 <PG 31
+   32.0022 <PG 32
+   32.0350 <PG 34
+   32.0682 <PG 50
+   32.1021 <PG 41
+   32.1346 <PG 4F
+   32.1683 <PG 4E
+   32.2009 <PG 26
+   32.2338 <PG 26
+   32.2672 <PG 31
+   32.3015 <PG 3F
+   32.3353 <PG 30
+   32.3686 <PG 30
+   32.4015 <PG 0D
+   32.4348 <PG 03
+   32.4676 <PG 32
+   32.5015 <PG 3A
+   32.5349 <PG 3C
+# BLOCK 1: pagerID='0653027' checksum=OK
+#   payload[81]=')&)KL5NEJJ4Q4OB61-82020202020202020202020202020202020202020&120PPNO&124PAON&&1?00'
+# sent <ACK><CR>
+# sent go-ahead <ESC>[p<CR>
+   32.5689 <PG 0D
+   32.6015 <PG 04
+# received <EOT>: session end after 1 block(s)
+   32.6349 <PG 0D
+   48.6008 <PG 0D
+# device disconnected
