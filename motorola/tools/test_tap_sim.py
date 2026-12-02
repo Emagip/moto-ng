@@ -43,10 +43,11 @@ def main() -> int:
             prompt = s.recv(64)
             got_prompt = b"ID=" in prompt
 
-            # select automatic mode
+            # select automatic mode; terminal must accept with a 110 line + ACK
             s.sendall(bytes([tap.ESC]) + b"PG1" + bytes([tap.CR]))
             time.sleep(0.3)
-            goahead = s.recv(16)  # CR go-ahead
+            accept = s.recv(64)
+            got_accept = b"110" in accept and tap.ACK in accept
 
             # send a programming-like block (payload is just example bytes here)
             payload = b"\x30\x41OTA-EXAMPLE-PAYLOAD\x3f"
@@ -68,10 +69,10 @@ def main() -> int:
         decoded = list(tap.decode_blocks(make_block(b"0653027", payload)))
         dec_ok = len(decoded) == 1 and decoded[0][0] == b"0653027" and decoded[0][1] == payload and decoded[0][2]
 
-        ok = (got_prompt and got_ack and dec_ok and cs_ok
+        ok = (got_prompt and got_accept and got_ack and dec_ok and cs_ok
               and "checksum=OK" in text and "OTA-EXAMPLE-PAYLOAD" in text and "session end after 1 block" in text)
         print(text)
-        print("prompt", got_prompt, "ack", got_ack, "decode", dec_ok)
+        print("prompt", got_prompt, "accept", got_accept, "ack", got_ack, "decode", dec_ok)
         print("PASS" if ok else "FAIL")
         return 0 if ok else 1
 

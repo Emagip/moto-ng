@@ -90,20 +90,24 @@ def run(args):
     last_prompt = 0.0
     blocks = 0
     consumed_to = 0
-    logon_lines_from = 0      # index in rx from which to look for a logon line
     seen_pg1 = False
 
     def prompt():
         conn.sendall(b"\rID=\r")
         log.note("sent prompt: CR 'ID=' CR")
 
+    # Logon acceptance a TAP terminal sends after <ESC>PG1<CR>: a "110 <version>" success line,
+    # an optional banner, then <CR><ACK><CR>. ADVSROTA waits for this; neither a bare CR nor ID=
+    # alone satisfies it (observed 2026-12-02). Ref: TAP v1.8; WaveWare "110 1.8<CR>...<ACK><CR>".
+    def accept_logon():
+        conn.sendall(b"110 1.8\rTAP terminal simulator\r" + bytes([CR, ACK, CR]))
+        log.note("sent logon acceptance: '110 1.8' + banner + <CR><ACK><CR>")
+
     try:
         while True:
             now = time.monotonic()
-            # Prompt with ID= until a block arrives. TAP: the device wants the ID= logon prompt both
-            # before it sends <ESC>PG1<CR> AND again afterwards, before it will send message blocks.
-            interval = 1.5 if not seen_pg1 else 4.0
-            if state != "done" and blocks == 0 and now - last_prompt > interval:
+            # Before PG1: prompt ID= until the device selects automatic mode.
+            if not seen_pg1 and now - last_prompt > 1.5:
                 prompt()
                 last_prompt = now
             try:
@@ -123,30 +127,19 @@ def run(args):
                 else:
                     conn.sendall(b"\r\nOK\r\n"); log.note("modem: OK")
 
-            # automatic-mode selection: device sent <ESC>PG1<CR>
+            # automatic-mode selection: device sent <ESC>PG1<CR> -> accept the logon.
             if not seen_pg1 and bytes([ESC]) in rx and b"PG1" in rx:
                 seen_pg1 = True
-                last_prompt = 0.0  # prompt ID= again right away so the logon can proceed
-                p = rx.find(b"PG1"); logon_lines_from = p + 4
-                log.note("device selected automatic mode (<ESC>PG1<CR>); will re-send ID= for logon")
+                log.note("device selected automatic mode (<ESC>PG1<CR>)")
+                accept_logon()
 
-            # After PG1, the device sends a logon line (often empty or a system password) ending in CR,
-            # before any STX block. Acknowledge each such pre-block line with a go-ahead CR.
-            if seen_pg1 and blocks == 0 and bytes([STX]) not in rx[logon_lines_from:]:
-                nl = rx.find(bytes([CR]), logon_lines_from)
-                if nl >= 0:
-                    line = bytes(rx[logon_lines_from:nl])
-                    logon_lines_from = nl + 1
-                    conn.sendall(b"\r")  # go-ahead after logon line
-                    log.note(f"logon line {line!r}; sent go-ahead CR")
-
-            # end of session
+            # end of session: device sends <EOT> or <ESC><EOT><CR>
             if EOT in chunk:
-                conn.sendall(b"\r")
+                conn.sendall(bytes([CR]))
                 log.note(f"received <EOT>: session end after {blocks} block(s)")
                 state = "done"
 
-            # scan for complete blocks and ACK them
+            # scan for complete blocks and acknowledge each: <CR><ACK><CR> = OK, send next.
             while True:
                 a = rx.find(bytes([STX]), consumed_to)
                 if a < 0:
@@ -162,8 +155,8 @@ def run(args):
                 blocks += 1
                 log.note(f"BLOCK {blocks}: pagerID={f1!r} checksum={'OK' if ok else 'BAD'}")
                 log.note(f"  payload[{len(f2)}]={f2!r}")
-                conn.sendall(bytes([ACK, CR]))
-                log.note("  replied <ACK><CR>")
+                conn.sendall(bytes([CR, ACK, CR]))
+                log.note("  replied <CR><ACK><CR>")
                 consumed_to = e + 4
     except KeyboardInterrupt:
         pass
