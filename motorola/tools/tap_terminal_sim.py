@@ -86,20 +86,25 @@ def run(args):
     print(f"device connected from {peer}", file=sys.stderr)
 
     rx = bytearray()          # everything received, for block scanning
-    pending = bytearray()     # unconsumed tail (bytes before a complete block)
     state = "greet"
     last_prompt = 0.0
     blocks = 0
     consumed_to = 0
+    logon_lines_from = 0      # index in rx from which to look for a logon line
+    seen_pg1 = False
+
+    def prompt():
+        conn.sendall(b"\rID=\r")
+        log.note("sent prompt: CR 'ID=' CR")
+
     try:
         while True:
             now = time.monotonic()
-            # prompt while greeting
-            if state == "greet" and now - last_prompt > 1.5:
-                conn.sendall(b"\r")
-                conn.sendall(b"ID=\r")
-                log.raw("PC> ", b"\r") if False else None
-                log.note("sent prompt: CR, 'ID='")
+            # Prompt with ID= until a block arrives. TAP: the device wants the ID= logon prompt both
+            # before it sends <ESC>PG1<CR> AND again afterwards, before it will send message blocks.
+            interval = 1.5 if not seen_pg1 else 4.0
+            if state != "done" and blocks == 0 and now - last_prompt > interval:
+                prompt()
                 last_prompt = now
             try:
                 chunk = conn.recv(1024)
@@ -112,24 +117,34 @@ def run(args):
             rx += chunk
 
             # Hayes modem politeness (only if device is dialing)
-            if b"AT" in chunk.upper() and state == "greet":
+            if b"AT" in chunk.upper() and not seen_pg1:
                 if b"ATD" in chunk.upper():
                     conn.sendall(b"\r\nCONNECT\r\n"); log.note("modem: CONNECT")
                 else:
                     conn.sendall(b"\r\nOK\r\n"); log.note("modem: OK")
 
-            # automatic-mode selection
-            if state == "greet" and bytes([ESC]) in rx and b"PG1" in rx:
-                state = "blocks"
-                conn.sendall(b"\r")            # go-ahead
-                log.note("device selected automatic mode (<ESC>PG1<CR>); sent go-ahead CR")
+            # automatic-mode selection: device sent <ESC>PG1<CR>
+            if not seen_pg1 and bytes([ESC]) in rx and b"PG1" in rx:
+                seen_pg1 = True
+                last_prompt = 0.0  # prompt ID= again right away so the logon can proceed
+                p = rx.find(b"PG1"); logon_lines_from = p + 4
+                log.note("device selected automatic mode (<ESC>PG1<CR>); will re-send ID= for logon")
+
+            # After PG1, the device sends a logon line (often empty or a system password) ending in CR,
+            # before any STX block. Acknowledge each such pre-block line with a go-ahead CR.
+            if seen_pg1 and blocks == 0 and bytes([STX]) not in rx[logon_lines_from:]:
+                nl = rx.find(bytes([CR]), logon_lines_from)
+                if nl >= 0:
+                    line = bytes(rx[logon_lines_from:nl])
+                    logon_lines_from = nl + 1
+                    conn.sendall(b"\r")  # go-ahead after logon line
+                    log.note(f"logon line {line!r}; sent go-ahead CR")
 
             # end of session
             if EOT in chunk:
                 conn.sendall(b"\r")
                 log.note(f"received <EOT>: session end after {blocks} block(s)")
-                # keep listening in case of another session
-                state = "greet"; last_prompt = 0.0
+                state = "done"
 
             # scan for complete blocks and ACK them
             while True:
