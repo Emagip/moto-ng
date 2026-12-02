@@ -96,12 +96,16 @@ def run(args):
         conn.sendall(b"\rID=\r")
         log.note("sent prompt: CR 'ID=' CR")
 
-    # Logon acceptance a TAP terminal sends after <ESC>PG1<CR>: a "110 <version>" success line,
-    # an optional banner, then <CR><ACK><CR>. ADVSROTA waits for this; neither a bare CR nor ID=
-    # alone satisfies it (observed 2026-12-02). Ref: TAP v1.8; WaveWare "110 1.8<CR>...<ACK><CR>".
-    def accept_logon():
-        conn.sendall(b"110 1.8\rTAP terminal simulator\r" + bytes([CR, ACK, CR]))
-        log.note("sent logon acceptance: '110 1.8' + banner + <CR><ACK><CR>")
+    # Logon acceptance a TAP terminal sends after <ESC>PG1<CR>, in two stages (observed 2026-12-02:
+    # ADVSROTA takes the "110 <version>" success line, replies with a CR, then waits for the <ACK>
+    # as a SEPARATE transmission before it sends blocks). Ref: TAP v1.8; WaveWare "110 1.8..<ACK>".
+    def send_version():
+        conn.sendall(b"110 1.8\r")
+        log.note("sent logon version line '110 1.8<CR>'")
+
+    def send_ack():
+        conn.sendall(bytes([CR, ACK, CR]))
+        log.note("sent <CR><ACK><CR>")
 
     try:
         while True:
@@ -127,11 +131,16 @@ def run(args):
                 else:
                     conn.sendall(b"\r\nOK\r\n"); log.note("modem: OK")
 
-            # automatic-mode selection: device sent <ESC>PG1<CR> -> accept the logon.
+            # automatic-mode selection: device sent <ESC>PG1<CR> -> send the "110" version line.
             if not seen_pg1 and bytes([ESC]) in rx and b"PG1" in rx:
                 seen_pg1 = True
                 log.note("device selected automatic mode (<ESC>PG1<CR>)")
-                accept_logon()
+                send_version()
+
+            # After the version line the device sends a CR; reply <ACK> as a separate step. The device
+            # retries the CR (~every 7s) until it gets the ACK, so re-ACK on each bare CR until a block.
+            elif seen_pg1 and blocks == 0 and CR in chunk and bytes([STX]) not in rx[consumed_to:]:
+                send_ack()
 
             # end of session: device sends <EOT> or <ESC><EOT><CR>
             if EOT in chunk:

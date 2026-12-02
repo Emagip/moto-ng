@@ -43,11 +43,15 @@ def main() -> int:
             prompt = s.recv(64)
             got_prompt = b"ID=" in prompt
 
-            # select automatic mode; terminal must accept with a 110 line + ACK
+            # select automatic mode; terminal sends the "110" version line
             s.sendall(bytes([tap.ESC]) + b"PG1" + bytes([tap.CR]))
             time.sleep(0.3)
-            accept = s.recv(64)
-            got_accept = b"110" in accept and tap.ACK in accept
+            version = s.recv(64)
+            # device replies CR; terminal then sends the ACK as a separate step
+            s.sendall(bytes([tap.CR]))
+            time.sleep(0.3)
+            ackstep = s.recv(16)
+            got_accept = b"110" in version and tap.ACK in ackstep
 
             # send a programming-like block (payload is just example bytes here)
             payload = b"\x30\x41OTA-EXAMPLE-PAYLOAD\x3f"
