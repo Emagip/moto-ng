@@ -43,24 +43,21 @@ def main() -> int:
             prompt = s.recv(64)
             got_prompt = b"ID=" in prompt
 
-            # select automatic mode; terminal sends the "110" version line
+            # select automatic mode; terminal replies with the IXO go-ahead <ESC>[p<CR>
             s.sendall(bytes([tap.ESC]) + b"PG1" + bytes([tap.CR]))
             time.sleep(0.3)
-            version = s.recv(64)
-            # device replies CR; terminal then sends the ACK as a separate step
-            s.sendall(bytes([tap.CR]))
-            time.sleep(0.3)
-            ackstep = s.recv(16)
-            got_accept = b"110" in version and tap.ACK in ackstep
+            goahead = s.recv(64)
+            got_accept = goahead == bytes([tap.ESC]) + b"[p" + bytes([tap.CR])
 
-            # send a programming-like block (payload is just example bytes here)
+            # send a programming-like block; terminal replies <ACK><CR> then the next go-ahead
             payload = b"\x30\x41OTA-EXAMPLE-PAYLOAD\x3f"
             s.sendall(make_block(b"0653027", payload))
-            ack = s.recv(16)
-            got_ack = tap.ACK in ack
+            time.sleep(0.3)
+            reply = s.recv(32)
+            got_ack = tap.ACK in reply and bytes([tap.ESC]) + b"[p" + bytes([tap.CR]) in reply
 
             # end session
-            s.sendall(bytes([tap.EOT, tap.CR]))
+            s.sendall(bytes([tap.ESC, tap.EOT, tap.CR]))
             time.sleep(0.3)
             s.close()
         finally:
@@ -76,7 +73,7 @@ def main() -> int:
         ok = (got_prompt and got_accept and got_ack and dec_ok and cs_ok
               and "checksum=OK" in text and "OTA-EXAMPLE-PAYLOAD" in text and "session end after 1 block" in text)
         print(text)
-        print("prompt", got_prompt, "accept", got_accept, "ack", got_ack, "decode", dec_ok)
+        print("prompt", got_prompt, "goahead", got_accept, "ack", got_ack, "decode", dec_ok)
         print("PASS" if ok else "FAIL")
         return 0 if ok else 1
 

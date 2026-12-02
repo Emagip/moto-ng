@@ -96,16 +96,18 @@ def run(args):
         conn.sendall(b"\rID=\r")
         log.note("sent prompt: CR 'ID=' CR")
 
-    # Logon acceptance a TAP terminal sends after <ESC>PG1<CR>, in two stages (observed 2026-12-02:
-    # ADVSROTA takes the "110 <version>" success line, replies with a CR, then waits for the <ACK>
-    # as a SEPARATE transmission before it sends blocks). Ref: TAP v1.8; WaveWare "110 1.8..<ACK>".
-    def send_version():
-        conn.sendall(b"110 1.8\r")
-        log.note("sent logon version line '110 1.8<CR>'")
+    # The IXO "go-ahead / proceed" prompt: <ESC>[p<CR>. ADVSROTA builds exactly this byte string
+    # (1B 5B 70 0D, at code 0bd5:1be7) and waits to receive it after logon and after each block,
+    # before it will send the next message block. This is the piece the earlier guesses missed.
+    GO_AHEAD = bytes([ESC]) + b"[p" + bytes([CR])
+
+    def send_goahead():
+        conn.sendall(GO_AHEAD)
+        log.note("sent go-ahead <ESC>[p<CR>")
 
     def send_ack():
-        conn.sendall(bytes([CR, ACK, CR]))
-        log.note("sent <CR><ACK><CR>")
+        conn.sendall(bytes([ACK, CR]))
+        log.note("sent <ACK><CR>")
 
     try:
         while True:
@@ -131,24 +133,18 @@ def run(args):
                 else:
                     conn.sendall(b"\r\nOK\r\n"); log.note("modem: OK")
 
-            # automatic-mode selection: device sent <ESC>PG1<CR> -> send the "110" version line.
+            # automatic-mode selection: device sent <ESC>PG1<CR> -> send the IXO go-ahead prompt.
             if not seen_pg1 and bytes([ESC]) in rx and b"PG1" in rx:
                 seen_pg1 = True
                 log.note("device selected automatic mode (<ESC>PG1<CR>)")
-                send_version()
+                send_goahead()
 
-            # After the version line the device sends a CR; reply <ACK> as a separate step. The device
-            # retries the CR (~every 7s) until it gets the ACK, so re-ACK on each bare CR until a block.
-            elif seen_pg1 and blocks == 0 and CR in chunk and bytes([STX]) not in rx[consumed_to:]:
-                send_ack()
-
-            # end of session: device sends <EOT> or <ESC><EOT><CR>
+            # end of session: device sends <ESC><EOT><CR> (or a bare <EOT>)
             if EOT in chunk:
-                conn.sendall(bytes([CR]))
                 log.note(f"received <EOT>: session end after {blocks} block(s)")
                 state = "done"
 
-            # scan for complete blocks and acknowledge each: <CR><ACK><CR> = OK, send next.
+            # scan for complete blocks; ACK each, then send the go-ahead to prompt the next block.
             while True:
                 a = rx.find(bytes([STX]), consumed_to)
                 if a < 0:
@@ -164,9 +160,9 @@ def run(args):
                 blocks += 1
                 log.note(f"BLOCK {blocks}: pagerID={f1!r} checksum={'OK' if ok else 'BAD'}")
                 log.note(f"  payload[{len(f2)}]={f2!r}")
-                conn.sendall(bytes([CR, ACK, CR]))
-                log.note("  replied <CR><ACK><CR>")
                 consumed_to = e + 4
+                send_ack()
+                send_goahead()
     except KeyboardInterrupt:
         pass
     finally:
