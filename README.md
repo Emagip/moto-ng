@@ -78,6 +78,6 @@ The original code and documentation are under the [MIT License](LICENSE). See [N
 Third-party material is kept in this repository for reference and is **not** covered by that license. It remains the property of its owners:
 - `nec671/`: NEC
 - `motorola/memoexp/`, `motorola/dosbox_c/MEMOEXP/`: Motorola
-- `motorola/downloads/`: various web sources, listed in `motorola/downloads/SHA256SUMS` and RESEARCH.md
+- `motorola/advsrota/`, `motorola/downloads/`: Motorola and various web sources, listed in `motorola/downloads/SHA256SUMS` and RESEARCH.md
 
 This project has no affiliation with Motorola, NEC, France Télécom or Tatoo.

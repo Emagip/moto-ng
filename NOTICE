@@ -9,5 +9,8 @@ the property of its respective owners and is not licensed by this project:
   - motorola/memoexp/,
     motorola/dosbox_c/MEMOEXP/   Motorola Pager Programming Software MEMOEXP R02.00.00
                                  (MEMOEXP.EXE and help file)
+  - motorola/memoexp/,
+    motorola/advsrota/,
+    motorola/dosbox_c/MEMOEXP/   Motorola pager programming software (hard-contact and OTA)
   - motorola/downloads/          archived third-party web pages, schematics,
                                  software archives and pinout notes
